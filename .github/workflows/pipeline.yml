@@ -6,21 +6,61 @@ on:
       - main
 
 jobs:
-  build:
-    name: Build App
+  lint:
+    name: Lint Code
     runs-on: ubuntu-latest
-
     steps:
       - name: Check out code
         uses: actions/checkout@v7
 
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: 1.27.4
+      - name: Set up tools
+        uses: ./.github/actions/setup
 
-      - name: Install Task
-        uses: go-task/setup-task@v2
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15
+
+  test:
+    name: Test Application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up tools
+        uses: ./.github/actions/setup
+
+      - name: Run Tests
+        run: task test
+
+      - name: Coverage Check
+        run: task coverage
+
+      - name: Generate Report
+        run: task report
+
+      - name: Copy Files
+        run: |
+          mkdir report
+          cp cover.html report/.
+
+      - name: Upload Archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report
+
+  build:
+    name: Build App
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up tools
+        uses: ./.github/actions/setup
 
       - name: Build Code
         run: task build

@@ -19,3 +19,7 @@ api
 
 # Idea
 .idea
+
+# Test Coverage
+coverage.out
+coverage.html

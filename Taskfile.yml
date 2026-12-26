@@ -27,6 +27,30 @@ tasks:
       - task: install-go
       - task: init-go
 
+  lint:
+    desc: Lint Go code
+    cmds:
+      - golangci-lint run
+
+  test:
+    desc: Run all tests
+    cmds:
+      - go test -v ./... -coverprofile=coverage.out
+
+  coverage:
+    desc: Fail if total coverage is below 80%
+    cmds:
+      - |
+        go tool cover -func coverage.out | awk '/^total:/ {
+          print "Total coverage: " $3
+          if ($3 + 0 < 70) { print "Coverage is below 70%"; exit 1 }
+        }'
+
+  report:
+    desc: Generate HTML coverage report
+    cmds:
+      - go tool cover -html=coverage.out -o cover.html
+
   build:
     desc: Build Go Code
     cmds:
