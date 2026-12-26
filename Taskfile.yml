@@ -43,7 +43,7 @@ tasks:
       - |
         go tool cover -func coverage.out | awk '/^total:/ {
           print "Total coverage: " $3
-          if ($3 + 0 < 70) { print "Coverage is below 70%"; exit 1 }
+          if ($3 + 0 < 75) { print "Coverage is below 75%"; exit 1 }
         }'
 
   report:
