@@ -5,6 +5,9 @@
 
 ## Setup
 
+### Install Task
+`brew install task`
+
 ### Install Go
 `task setup-local`
 
