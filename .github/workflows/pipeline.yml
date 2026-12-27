@@ -75,3 +75,26 @@ jobs:
         with:
           name: api
           path: artifacts
+
+  ddeliver:
+    name: Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download binary
+        uses: actions/download-artifact@v8
+        with:
+          name: api
+
+      - name: Create Release
+        env:                                                           # Environment variables for this step only
+          GH_TOKEN: ${{ github.token }}                                # Token gh uses to log in (same as secrets.GITHUB_TOKEN)
+          GH_REPO: ${{ github.repository }}                            # Tells gh which repo to use (owner/name), since there is no checkout
+        run: |                                                         
+          gh release create "v0.0.${{ github.run_number }}" api \      # Creates a release with this tag and attaches the api file
+            --target "${{ github.sha }}" \                             # Commit the tag will point to (the one that triggered this run)
+            --title "Release v0.0.${{ github.run_number }}" \          # Title shown on the release page
+            --notes "Still in experimentation phase" \                 # Release description
+            --draft --prerelease                                       # Hidden until you publish it, and marked not production-ready
