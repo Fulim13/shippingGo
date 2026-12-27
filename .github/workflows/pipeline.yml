@@ -76,7 +76,7 @@ jobs:
           name: api
           path: artifacts
 
-  ddeliver:
+  deliver:
     name: Release
     needs: build
     runs-on: ubuntu-latest
@@ -89,18 +89,21 @@ jobs:
           name: api
 
       - name: Create Release
-        env:                                                           # Environment variables for this step only
-          GH_TOKEN: ${{ github.token }}                                # Token gh uses to log in (same as secrets.GITHUB_TOKEN)
-          GH_REPO: ${{ github.repository }}                            # Tells gh which repo to use (owner/name), since there is no checkout
+        env:
+          # Token gh uses to log in (same as secrets.GITHUB_TOKEN)
+          GH_TOKEN: ${{ github.token }}
+          # Tells gh which repo to use (owner/name), since there is no checkout
+          GH_REPO: ${{ github.repository }}
 
-        # Creates a release with this tag and attaches the api file
-        # Commit the tag will point to (the one that triggered this run)
-        # Title shown on the release page
-        # Release description
-        # Hidden until you publish it, and marked not production-ready
-        run: |                                                         
-          gh release create "v0.0.${{ github.run_number }}" api \      
-            --target "${{ github.sha }}" \                             
-            --title "Release v0.0.${{ github.run_number }}" \          
-            --notes "Still in experimentation phase" \                 
+        # gh release create: creates a release with this tag and attaches the api file
+        # --target: commit the tag will point to (the one that triggered this run)
+        # --title: title shown on the release page
+        # --notes: release description
+        # --draft: hidden until you publish it
+        # --prerelease: marked not production-ready
+        run: |
+          gh release create "v0.0.${{ github.run_number }}" api \
+            --target "${{ github.sha }}" \
+            --title "Release v0.0.${{ github.run_number }}" \
+            --notes "Still in experimentation phase" \
             --draft --prerelease                                       
