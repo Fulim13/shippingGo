@@ -1,0 +1,77 @@
+version: "2"
+
+# General settings for each run.
+run:
+  # The Go version your code uses.
+  go: "1.27"
+
+# Formatters check how the code looks (spaces, tabs, line breaks).
+formatters:
+  enable:
+    # The standard Go formatter.
+    - gofmt
+
+# Linters look for bugs and bad style.
+linters:
+  # Turn on the 5 default linters:
+  #
+  # 1. govet (same as "go vet")
+  #    Finds code that compiles but is probably wrong.
+  #    Example: fmt.Printf("%d", "hello")
+  #    %d is for numbers, but "hello" is text.
+  #
+  # 2. errcheck
+  #    Finds places where you ignore an error.
+  #    Example: os.Remove("a.txt")
+  #    This can fail, but the code never checks the error.
+  #
+  # 3. staticcheck
+  #    Finds bugs, and code that could be simpler.
+  #    Example: if ok == true { ... }
+  #    You can just write: if ok { ... }
+  #
+  # 4. ineffassign
+  #    Finds a value that is replaced before you use it.
+  #    Example: x := 1
+  #             x = 2
+  #             fmt.Println(x)
+  #    The 1 is never used.
+  #
+  # 5. unused
+  #    Finds code that nothing uses.
+  #    Example: func helper() { ... }
+  #    No other code calls helper(), so you can delete it.
+  default: standard
+
+  # Extra linters to add
+  enable:
+    # Finds security problems.
+    - gosec
+    # Checks that comments end with a period.
+    - godot
+    # Finds misspelled English words.
+    - misspell
+
+  settings:
+    # Options for staticcheck.
+    staticcheck:
+      # Which checks to run.
+      checks:
+        # Run every check, including the style checks (ST1...).
+        - "all"
+        # Except this one ("-" means turn off): package comments.
+        - "-ST1000"
+
+output:
+  formats:
+    # Plain text output.
+    text:
+      # Print to the terminal.
+      path: stdout
+      # Use colors.
+      colors: true
+      # Don't show the line of code that has the problem.
+      print-issued-lines: false
+      # Show which linter found the problem, for example (govet).
+      print-linter-name: true
+

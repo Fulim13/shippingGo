@@ -27,6 +27,15 @@ tasks:
       - task: install-go
       - task: init-go
 
+  install-lint-local:
+    cmds:
+      - curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.16.0
+
+  fmt:
+    desc: Format Go code
+    cmds:
+      - golangci-lint fmt
+
   lint:
     desc: Lint Go code
     cmds:
