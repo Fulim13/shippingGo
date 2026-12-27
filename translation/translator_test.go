@@ -81,7 +81,7 @@ var _ = Describe("Translate", func() {
 	})
 })
 
-// TDD - Table Driven Test
+// TDD - Table Driven Test.
 var _ = DescribeTable("Translate",
 	func(word string, language string, expected string) {
 		Expect(translation.Translate(word, language)).To(Equal(expected))
