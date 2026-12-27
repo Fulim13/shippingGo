@@ -31,6 +31,7 @@ tasks:
       - task: install-go-local
       - task: init-go-local
       - task: install-golangci-lint-local
+      - task: copy-hooks
 
   install-lint-local:
     cmds:
@@ -70,5 +71,7 @@ tasks:
     cmds:
       - go build -o api cmd/main.go
 
-
-
+  copy-hooks:
+    cmds:
+      - chmod +x scripts/hooks/*
+      - cp -r scripts/hooks .git/.
